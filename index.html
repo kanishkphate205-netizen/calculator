@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advanced Calculator</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(135deg, #141e30, #243b55);
+    }
+
+    .calculator {
+      width: 400px;
+      padding: 20px;
+      border-radius: 20px;
+      backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.1);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .display {
+      height: 90px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 15px;
+      color: #fff;
+      font-size: 2rem;
+      text-align: right;
+      padding: 15px;
+      overflow-x: auto;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+
+    button {
+      height: 65px;
+      border: none;
+      border-radius: 12px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: rgba(255, 255, 255, 0.35);
+      transform: scale(1.05);
+    }
+
+    .operator {
+      background: #ff9f43;
+    }
+
+    .operator:hover {
+      background: #ff7f00;
+    }
+
+    .equal {
+      background: #10ac84;
+      grid-column: span 2;
+    }
+
+    .equal:hover {
+      background: #0e8c6b;
+    }
+
+    .clear {
+      background: #ee5253;
+      grid-column: span 2;
+    }
+
+    .clear:hover {
+      background: #c0392b;
+    }
+
+    .function {
+      background: #3498db;
+    }
+
+    .function:hover {
+      background: #1f78b4;
+    }
+
+    .backspace {
+      background: #8e44ad;
+    }
+
+    .backspace:hover {
+      background: #732d91;
+    }
+
+    .arrow {
+      background: #f39c12;
+    }
+
+    .arrow:hover {
+      background: #d68910;
+    }
+
+    .display::-webkit-scrollbar {
+      height: 6px;
+    }
+    .display::-webkit-scrollbar-thumb {
+      background: rgba(255,255,255,0.5);
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <div id="display" class="display">0</div>
+    <div class="buttons">
+      <button class="clear" onclick="clearDisplay()">C</button>
+      <button class="backspace" onclick="backspace()">⌫</button>
+      <button class="function" onclick="appendValue('%')">%</button>
+      <button class="function" onclick="sqrt()">√</button>
+      <button class="operator" onclick="appendValue('/')">÷</button>
+
+      <button onclick="appendValue('7')">7</button>
+      <button onclick="appendValue('8')">8</button>
+      <button onclick="appendValue('9')">9</button>
+      <button class="operator" onclick="appendValue('*')">×</button>
+      <button class="arrow">↑</button>
+
+      <button onclick="appendValue('4')">4</button>
+      <button onclick="appendValue('5')">5</button>
+      <button onclick="appendValue('6')">6</button>
+      <button class="operator" onclick="appendValue('-')">−</button>
+      <button class="arrow">↓</button>
+
+      <button onclick="appendValue('1')">1</button>
+      <button onclick="appendValue('2')">2</button>
+      <button onclick="appendValue('3')">3</button>
+      <button class="operator" onclick="appendValue('+')">+</button>
+      <button class="arrow">←</button>
+
+      <button onclick="appendValue('0')">0</button>
+      <button onclick="appendValue('.')">.</button>
+      <button class="equal" onclick="calculate()">=</button>
+      <button class="arrow">→</button>
+    </div>
+  </div>
+
+  <script>
+    let display = document.getElementById("display");
+
+    function appendValue(val) {
+      if (display.innerText === "0" || display.innerText === "Error") {
+        display.innerText = val;
+      } else {
+        display.innerText += val;
+      }
+    }
+
+    function clearDisplay() {
+      display.innerText = "0";
+    }
+
+    function backspace() {
+      if (display.innerText.length > 1) {
+        display.innerText = display.innerText.slice(0, -1);
+      } else {
+        display.innerText = "0";
+      }
+    }
+
+    function sqrt() {
+      try {
+        display.innerText = Math.sqrt(eval(display.innerText));
+      } catch (e) {
+        display.innerText = "Error";
+      }
+    }
+
+    function calculate() {
+      try {
+        display.innerText = eval(display.innerText);
+      } catch (e) {
+        display.innerText = "Error";
+      }
+    }
+  </script>
+</body>
+</html>
